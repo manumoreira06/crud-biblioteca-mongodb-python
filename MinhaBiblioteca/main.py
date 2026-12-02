@@ -8,10 +8,12 @@ load_dotenv()
 # Recupera a chave da Google Books API
 GOOGLE_BOOKS_API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
 
-print("Chave carregada:", bool(GOOGLE_BOOKS_API_KEY)) #temporário
 
 app = Flask(__name__)
-app.secret_key = "chave-temporaria-minha-biblioteca"
+app.secret_key = os.getenv(
+    "FLASK_SECRET_KEY",
+    "chave-temporaria-minha-biblioteca"
+)
 
 from views import *
 

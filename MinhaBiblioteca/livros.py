@@ -4,7 +4,9 @@ import os
 import requests
 
 
-db = MongoClient("mongodb://localhost:27017/") #cria a variavel db para associar ao banco de dados
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+
+db = MongoClient(MONGO_URI)
 
 biblioteca = db["biblioteca"] #conecta a variavel biblioteca com a variavel db 
 
