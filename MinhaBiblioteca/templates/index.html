@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Biblioteca</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <h2>Minha Biblioteca</h2>
+
+            <nav>
+                <a href="#" class="ativo" data-filtro="todos">Início</a>
+                <a href="#" data-filtro="todos">Todos os livros</a>
+                <a href="#" data-filtro="lido">Lidos</a>
+                <a href="#" data-filtro="lendo">Lendo</a>
+                <a href="#" data-filtro="desejo">Lista de desejos</a>
+            </nav>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo">
+
+            <header class="cabecalho">
+                <h1>Minha biblioteca</h1>
+                <p>Organize seus livros e acompanhe suas leituras.</p>
+            </header>
+
+            <section class="resumo">
+
+                <div class="card">
+                    <h3>Total de livros</h3>
+                    <p id="total-livros">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Livros lidos</h3>
+                    <p id="livros-lidos">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Estou lendo</h3>
+                    <p id="livros-lendo">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Lista de desejos</h3>
+                    <p id="livros-desejo">0</p>
+                </div>
+
+            </section>
+
+            <section class="biblioteca">
+
+                <div class="titulo-biblioteca">
+                    <h2>Meus livros</h2>
+                    <button id="btn-adicionar">+ Adicionar livro</button>
+                </div>
+
+                <div class="lista-livros"></div>
+             </section>
+
+            
+        </main>
+
+    </div>
+            <section id="formulario-livro" hidden>
+
+                <form id="form-livro">
+
+                    <div class="cabecalho-formulario">
+                      <h2>Cadastrar novo livro</h2>
+                      <button type="button" id="fechar-formulario">X</button>
+                    </div>
+
+                    <label for="nome">Nome do livro:</label>
+                    <input type="text" id="nome" name="nomelivro" required>
+
+                    <label for="autor">Autor:</label>
+                    <input type="text" id="autor" name="autor" required>
+
+                    <label for="genero">Gênero:</label>
+                    <input type="text" id="genero" name="genero" required>
+
+                    <label for="categoria">Categoria:</label>
+                    <select id="categoria" name="cat">
+                        <option value="lido">Lido</option>
+                        <option value="lendo">Lendo</option>
+                        <option value="desejo">Desejo</option>
+                    </select>
+
+                    <button type="submit">Salvar livro</button>
+
+                </form>
+
+            </section>
+</body>
+
+</html>

@@ -1,0 +1,482 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F6FC;
+    color: #29243A;
+}
+
+/* Estrutura do dashboard */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menu lateral */
+.sidebar {
+    width: 250px;
+    background-color: #FFFFFF;
+    padding: 30px 20px;
+    border-right: 1px solid #EAE5F2;
+}
+
+.sidebar h2 {
+    color: #8055C7;
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #625B70;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.sidebar nav a.ativo {
+    background-color: #EEE5FA;
+    color: #8055C7;
+    font-weight: bold;
+}
+
+/* Conteúdo principal */
+.conteudo {
+    flex: 1;
+    padding: 40px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    margin-bottom: 35px;
+}
+
+.cabecalho h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    color: #81798F;
+}
+
+/* Cartões de resumo */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #EAE5F2;
+}
+
+.card h3 {
+    color: #81798F;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #8055C7;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Área dos livros */
+.biblioteca {
+    margin-top: 20px;
+}
+
+.titulo-biblioteca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.titulo-biblioteca h2 {
+    font-size: 22px;
+}
+
+/* Botão adicionar */
+#btn-adicionar {
+    background-color: #8055C7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#btn-adicionar:hover {
+    background-color: #6940AC;
+}
+
+/* Lista de livros */
+.lista-livros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Cartão individual */
+.livro {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 15px;
+}
+
+.capa-livro {
+    height: 150px;
+    background-color: #E9DDF8;
+}
+
+.info-livro {
+    padding: 18px;
+}
+
+.info-livro h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.info-livro p {
+    color: #81798F;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.categoria {
+    background-color: #EEE5FA;
+    color: #8055C7;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+@media (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .conteudo {
+        padding: 20px;
+    }
+
+    .resumo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lista-livros {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+
+/* Fundo escuro do popup */
+#formulario-livro {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-color: rgba(30, 20, 45, 0.55);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+/* Esconde o popup inicialmente */
+#formulario-livro[hidden] {
+    display: none !important;
+}
+
+/* Caixa branca do formulário */
+#form-livro {
+    background-color: white;
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Título */
+#form-livro h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+/* Campos */
+#form-livro label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #625B70;
+}
+
+#form-livro input,
+#form-livro select {
+    padding: 12px;
+    border: 1px solid #EAE5F2;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#form-livro button {
+    background-color: #8055C7;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#form-livro button:hover {
+    background-color: #6940AC;
+}
+.cabecalho-formulario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cabecalho-formulario h2 {
+    margin: 0;
+}
+
+#fechar-formulario {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #555;
+}
+
+#fechar-formulario:hover {
+    color: red;
+}
+
+.livro {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 15px;
+}
+
+.capa-livro {
+    width: 60px;
+    height: 85px;
+    background-color: #d9d9d9;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.info-livro h3 {
+    margin: 0 0 6px;
+}
+
+.info-livro p {
+    margin: 4px 0;
+    color: #666;
+}
+
+.categoria {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background-color: #eee;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.btn-excluir {
+    margin-top: 12px;
+    padding: 8px 14px;
+    background-color: #FCE8E8;
+    color: #B83232;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+    background-color: #F5CCCC;
+}
+
+.btn-editar {
+    margin-top: 12px;
+    margin-right: 8px;
+    padding: 8px 14px;
+    background-color: #EEE5FA;
+    color: #8055C7;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-editar:hover {
+    background-color: #DFD0F3;
+}
+
+
+/* TELAS DE LOGIN E CADASTRO */
+
+.tela-login {
+    width: 90%;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 35px;
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.tela-login h1 {
+    color: #8055C7;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.tela-login h2 {
+    text-align: center;
+    color: #29243A;
+}
+
+.tela-login p {
+    text-align: center;
+    color: #777;
+}
+
+.tela-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tela-login label {
+    color: #29243A;
+    font-weight: bold;
+}
+
+.tela-login input {
+    padding: 12px;
+    border: 1px solid #DDD5EA;
+    border-radius: 8px;
+    outline: none;
+}
+
+.tela-login input:focus {
+    border-color: #8055C7;
+}
+
+.tela-login button {
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #8055C7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tela-login button:hover {
+    background-color: #6940AD;
+}
+
+.tela-login a {
+    color: #8055C7;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ORGANIZAÇÃO DAS AÇÕES DO LIVRO */
+
+.acoes-livro {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+
+    /* Força os botões a ficarem em outra linha */
+    width: 100%;
+    flex-basis: 100%;
+}
+
+.info-livro {
+    flex: 1;
+    min-width: 0;
+}
+
+.categoria {
+    display: table;
+    width: fit-content;
+    margin-top: 8px;
+}
+
+.acoes-livro {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.acoes-livro button {
+    margin: 0;
+}
+
+.capa-livro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

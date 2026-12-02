@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Minha Biblioteca</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="tela-login">
+        <h1>Minha Biblioteca</h1>
+        <h2>Bem-vindo(a) de volta!</h2>
+        <p>Entre na sua conta para acessar seus livros.</p>
+
+        {% if erro %}
+            <p>{{ erro }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <label for="usuario">Usuário</label>
+            <input type="text" id="usuario" name="usuario" required>
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+        <p>Não tem uma conta?
+            <a href="{{ url_for('cadastro') }}">Cadastre-se</a>
+        </p>
+    </main>
+
+</body>
+</html>
